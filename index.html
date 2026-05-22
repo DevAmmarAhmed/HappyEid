@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -30,8 +29,10 @@
             min-height: 100%;
             margin: 0;
             overflow-x: hidden;
-            touch-action: manipulation;
-            overscroll-behavior: none;
+            overflow-y: auto;
+            touch-action: pan-y manipulation;
+            overscroll-behavior-x: none;
+            overscroll-behavior-y: auto;
             background: #061b14;
             user-select: none;
             -webkit-user-select: none;
@@ -59,7 +60,8 @@
         #root {
             width: 100%;
             min-height: 100svh;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: visible;
             isolation: isolate;
         }
 
@@ -169,7 +171,7 @@
             get: () => ({ children, className, style, ...props }) => React.createElement("div", { className, style, ...props }, children)
         });
 
-        const takbeeratSource = "https://makkahlive.net/audio/eid-takbeer.mp3";
+        const takbeeratSource = "Files/takbeerat-eid.mp3";
 
         function useParticles(count) {
             return useMemo(() => Array.from({ length: count }, (_, index) => ({
@@ -282,6 +284,133 @@
             );
         }
 
+        const duas = [
+            {
+                id: "dua-1",
+                text: "اللهم تقبل منا ومنكم صالح الأعمال، واجعلنا في هذا العيد من المقبولين الفائزين برضاك وعفوك."
+            },
+            {
+                id: "dua-2",
+                text: "اللهم اجعل هذا العيد فرحة لكل مسلم، واشفِ فيه مرضانا، وارحم موتانا، وفرّج فيه همومنا يا رب العالمين."
+            },
+            {
+                id: "dua-3",
+                text: "اللهم ارزقنا الخير والبركة والسعادة في الدنيا والآخرة، وأعِذنا من زوال نعمتك وتحوّل عافيتك."
+            },
+            {
+                id: "dua-4",
+                text: "اللهم اجعل أيامنا كلها طاعة ورضا وسكينة، وعمر بيوتنا بالذكر والقرآن، واجمعنا بأحبتنا في الفردوس الأعلى."
+            }
+        ];
+
+        function DuasSection() {
+            const copyDua = async (text) => {
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (error) {
+                    const temp = document.createElement("textarea");
+                    temp.value = text;
+                    temp.style.position = "fixed";
+                    temp.style.opacity = "0";
+                    document.body.appendChild(temp);
+                    temp.focus();
+                    temp.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(temp);
+                }
+            };
+
+            const shareDua = async (text) => {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: "دعاء عيد الأضحى",
+                        text
+                    }).catch(() => {});
+                    return;
+                }
+                await copyDua(text);
+            };
+
+            return (
+                <section id="duas" className="relative z-10 mx-auto w-full max-w-6xl space-y-8 px-5 pb-24 pt-8 sm:px-8 md:pt-2">
+                    <M.div
+                        className="space-y-2 text-center"
+                        initial={{ opacity: 0, y: 22 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
+                        transition={{ duration: 0.75, ease: "easeOut" }}
+                    >
+                        <h3 className="font-amiri text-3xl font-bold text-amber-300 md:text-4xl">أدعية مستحبة في العيد</h3>
+                        <p className="mx-auto max-w-md text-sm text-emerald-300/80">شارك البركة والأجر مع عائلتك وأصدقائك بضغطة زر واحدة</p>
+                    </M.div>
+
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        {duas.map((dua, index) => (
+                            <M.div
+                                key={dua.id}
+                                className="soft-panel group flex flex-col justify-between gap-6 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/50 hover:shadow-[0_0_34px_rgba(251,191,36,0.22)]"
+                                initial={{ opacity: 0, y: 24 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.25 }}
+                                transition={{ delay: index * 0.08, duration: 0.65, ease: "easeOut" }}
+                            >
+                                <p id={dua.id} className="font-amiri text-xl leading-relaxed text-emerald-50 transition group-hover:text-amber-100">
+                                    "{dua.text}"
+                                </p>
+                                <div className="flex items-center justify-end gap-3 border-t border-emerald-500/10 pt-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => copyDua(dua.text)}
+                                        className="flex items-center gap-1.5 rounded-lg bg-emerald-900/40 px-3 py-1.5 text-xs text-amber-400 transition hover:bg-amber-500 hover:text-emerald-950"
+                                    >
+                                        <i className="fa-solid fa-copy"></i>
+                                        نسخ
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => shareDua(dua.text)}
+                                        className="flex items-center gap-1.5 rounded-lg bg-emerald-900/40 px-3 py-1.5 text-xs text-emerald-300 transition hover:bg-emerald-800"
+                                    >
+                                        <i className="fa-solid fa-share-nodes"></i>
+                                        مشاركة
+                                    </button>
+                                </div>
+                            </M.div>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function AboutSection() {
+            return (
+                <section id="about" className="soft-panel relative z-10 mx-auto mb-24 max-w-2xl space-y-6 rounded-3xl p-8 text-center md:p-12">
+                    <h3 className="text-xl uppercase tracking-[0.24em] text-amber-400">بطاقة تعريفية</h3>
+                    <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-500 bg-emerald-900 font-amiri text-2xl font-bold text-amber-400 shadow-lg shadow-amber-500/20">
+                        ع م
+                    </div>
+                    <div className="space-y-2">
+                        <h4 className="bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-2xl font-bold text-transparent">المهندس عمار المرشدي</h4>
+                        <p className="text-sm text-emerald-400/90">Software Development Manager | 2Tex Solutions</p>
+                    </div>
+                    <p className="mx-auto max-w-md text-sm font-light leading-relaxed text-emerald-100/80">
+                        متخصص في بناء وتطوير الأنظمة البرمجية المتقدمة وحلول الـ ERP المتكاملة، نسعى دوماً لتقديم أحدث التقنيات الرقمية بأعلى معايير الجودة العالمية. نهنئكم بحلول العيد السعيد!
+                    </p>
+                    <div className="flex justify-center gap-4 pt-2 text-lg">
+                        <a href="https://www.facebook.com/share/1dEjvfRVZ8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900/60 text-amber-400 shadow transition hover:bg-amber-500 hover:text-emerald-950">
+                            <i className="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ammar5661?igsh=Z2cwMG5scWZuZXh3&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900/60 text-amber-400 shadow transition hover:bg-amber-500 hover:text-emerald-950">
+                            <i className="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/201007487031" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900/60 text-amber-400 shadow transition hover:bg-amber-500 hover:text-emerald-950">
+                            <i className="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </section>
+            );
+        }
+
         function App() {
             const audioRef = useRef(null);
             const [introVisible, setIntroVisible] = useState(true);
@@ -293,8 +422,14 @@
                 audio.volume = 0.32;
                 audio.muted = false;
 
-                const tryPlay = () => {
-                    audio.play().catch(() => {});
+                const tryPlay = async () => {
+                    audio.muted = false;
+                    audio.volume = 0.38;
+                    try {
+                        await audio.play();
+                    } catch (error) {
+                        window.setTimeout(() => audio.play().catch(() => {}), 900);
+                    }
                 };
 
                 tryPlay();
@@ -308,11 +443,13 @@
 
                 window.addEventListener("pointerdown", unlock, { once: true });
                 window.addEventListener("touchstart", unlock, { once: true, passive: true });
+                window.addEventListener("click", unlock, { once: true });
                 window.addEventListener("keydown", unlock, { once: true });
 
                 return () => {
                     window.removeEventListener("pointerdown", unlock);
                     window.removeEventListener("touchstart", unlock);
+                    window.removeEventListener("click", unlock);
                     window.removeEventListener("keydown", unlock);
                 };
             }, []);
@@ -321,7 +458,7 @@
                 let lastTouchEnd = 0;
                 const stopDoubleTapZoom = (event) => {
                     const now = Date.now();
-                    if (now - lastTouchEnd <= 350) event.preventDefault();
+                    if (now - lastTouchEnd <= 350 && event.cancelable) event.preventDefault();
                     lastTouchEnd = now;
                 };
                 const preventGesture = (event) => event.preventDefault();
@@ -345,7 +482,7 @@
 
             return (
                 <main
-                    className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-5 py-8 sm:px-8"
+                    className="relative min-h-[100svh] w-full overflow-x-hidden"
                     onPointerMove={handlePointerMove}
                 >
                     <EidScene pointer={pointer} />
@@ -363,7 +500,7 @@
                         {introVisible && <Intro onDone={() => setIntroVisible(false)} />}
                     </AnimatePresence>
 
-                    <section className="relative z-10 grid w-full max-w-6xl items-center gap-8 md:grid-cols-[1fr_0.86fr] md:gap-12">
+                    <section className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl items-center gap-8 px-5 py-8 sm:px-8 md:grid-cols-[1fr_0.86fr] md:gap-12">
                         <M.div
                             className="order-2 text-center md:order-1 md:text-right"
                             initial={{ opacity: 0, y: 36 }}
@@ -415,7 +552,20 @@
                                 </div>
                             </div>
                         </M.div>
+
+                        <M.div
+                            className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-amber-100/70 sm:flex"
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: [0, 8, 0] }}
+                            transition={{ delay: 3.2, duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                        >
+                            <span>اسحب للأسفل</span>
+                            <i className="fa-solid fa-chevron-down"></i>
+                        </M.div>
                     </section>
+
+                    <DuasSection />
+                    <AboutSection />
                 </main>
             );
         }
