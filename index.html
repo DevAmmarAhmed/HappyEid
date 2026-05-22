@@ -1,498 +1,426 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة عيد الأضحى المبارك | المهندس عمار المرشدي</title>
-    
-    <!-- Tailwind CSS v4 -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    
-    <!-- الخطوط العربية الفاخرة -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#061b14">
+    <title>عيد أضحى مبارك | المهندس عمار المرشدي</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
-    
-    <!-- مكتبة الأيقونات الفاخرة Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- مكتبة الحركات Animate.css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
         body {
-            font-family: 'Reem Kufi', 'Amiri', sans-serif;
-            background: radial-gradient(circle at center, #043e2b 0%, #011c14 100%);
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
             overflow-x: hidden;
-        }
-        
-        .font-amiri { font-family: 'Amiri', serif; }
-
-        /* تأثيرات الإضاءة والزجاج (Glassmorphism & Neon Glow) */
-        .glass-panel {
-            background: rgba(3, 41, 29, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(217, 119, 6, 0.25);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.05);
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            background: #061b14;
+            user-select: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
-        .gold-glow {
-            box-shadow: 0 0 25px rgba(217, 119, 6, 0.35);
+        body {
+            font-family: "Reem Kufi", "Amiri", sans-serif;
+            color: #fff7dc;
         }
 
-        .gold-glow-hover:hover {
-            box-shadow: 0 0 35px rgba(217, 119, 6, 0.6);
-            border-color: rgba(251, 191, 36, 1);
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            pointer-events: none;
         }
 
-        /* حركات مخصصة للخلفية والعناصر الإسلامية */
-        @keyframes float-slow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(2deg); }
+        button,
+        a {
+            touch-action: manipulation;
         }
-        .animate-float { animation: float-slow 6s ease-in-out infinite; }
 
-        @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        #root {
+            width: 100%;
+            min-height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
         }
-        .animate-spin-slow { animation: spin-slow 25s linear infinite; }
 
-        /* النجوم المتلألئة برمجياً */
-        .star {
+        .font-amiri {
+            font-family: "Amiri", serif;
+        }
+
+        .eid-bg {
+            background:
+                radial-gradient(circle at 72% 18%, rgba(251, 191, 36, 0.24), transparent 26%),
+                radial-gradient(circle at 16% 82%, rgba(16, 185, 129, 0.25), transparent 30%),
+                radial-gradient(circle at 48% 52%, rgba(245, 158, 11, 0.12), transparent 38%),
+                linear-gradient(135deg, #061b14 0%, #0b2a20 44%, #05100d 100%);
+        }
+
+        .arabesque {
+            background-image:
+                linear-gradient(30deg, rgba(251, 191, 36, 0.055) 12%, transparent 12.5%, transparent 87%, rgba(251, 191, 36, 0.055) 87.5%, rgba(251, 191, 36, 0.055)),
+                linear-gradient(150deg, rgba(251, 191, 36, 0.055) 12%, transparent 12.5%, transparent 87%, rgba(251, 191, 36, 0.055) 87.5%, rgba(251, 191, 36, 0.055)),
+                linear-gradient(30deg, rgba(251, 191, 36, 0.055) 12%, transparent 12.5%, transparent 87%, rgba(251, 191, 36, 0.055) 87.5%, rgba(251, 191, 36, 0.055)),
+                linear-gradient(150deg, rgba(251, 191, 36, 0.055) 12%, transparent 12.5%, transparent 87%, rgba(251, 191, 36, 0.055) 87.5%, rgba(251, 191, 36, 0.055));
+            background-position: 0 0, 0 0, 38px 66px, 38px 66px;
+            background-size: 76px 132px;
+        }
+
+        .crescent {
+            width: clamp(86px, 14vw, 160px);
+            height: clamp(86px, 14vw, 160px);
+            border-radius: 999px;
+            box-shadow:
+                -22px 0 0 6px #facc15,
+                -30px 0 42px 12px rgba(250, 204, 21, 0.42),
+                -8px 0 86px rgba(253, 224, 71, 0.34);
+            filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.65));
+        }
+
+        .gold-frame {
+            background:
+                conic-gradient(from 120deg, #fde68a, #b7791f, #fff7cc, #0f766e, #fde68a);
+            box-shadow:
+                0 0 34px rgba(251, 191, 36, 0.38),
+                0 0 110px rgba(245, 158, 11, 0.24);
+        }
+
+        .gold-text {
+            color: #f8d978;
+            text-shadow:
+                0 0 16px rgba(250, 204, 21, 0.8),
+                0 0 42px rgba(245, 158, 11, 0.42);
+        }
+
+        .soft-panel {
+            background: rgba(6, 33, 24, 0.46);
+            border: 1px solid rgba(250, 204, 21, 0.22);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .intro-mask {
+            background:
+                radial-gradient(circle at center, rgba(250, 204, 21, 0.16), transparent 34%),
+                linear-gradient(135deg, #020806, #08251b 54%, #020806);
+        }
+
+        .quiet-performance {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            contain: layout paint style;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(60%) skewX(-18deg); opacity: 0; }
+            35% { opacity: 0.62; }
+            100% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+        }
+
+        .shimmer::after {
+            content: "";
             position: absolute;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle var(--duration, 3s) ease-in-out infinite;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 4.8s ease-in-out infinite;
         }
-        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
-        /* الزخرفة الإسلامية الصامتة للخلفية */
-        .islamic-bg-pattern {
-            opacity: 0.03;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><path d="M40 0 L80 40 L40 80 L0 40 Z" fill="%23ffffff"/></svg>');
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.001ms !important;
+            }
         }
     </style>
 </head>
-<body class="text-emerald-50 min-h-screen relative antialiased selection:bg-amber-500 selection:text-emerald-950">
+<body>
+    <div id="root"></div>
 
-    <!-- طبقة الخلفية التفاعلية -->
-    <div class="fixed inset-0 islamic-bg-pattern pointer-events-none z-0"></div>
-    <div id="stars-overlay" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
-    
-    <!-- إضاءات نيون هادئة في الزوايا -->
-    <div class="fixed top-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
-    <div class="fixed bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <script type="text/babel">
+        const { useEffect, useMemo, useRef, useState } = React;
+        const motion = window.Motion?.motion;
+        const AnimatePresence = window.Motion?.AnimatePresence || (({ children }) => children);
 
-    <!-- 1. Header القسم العلوي -->
-    <header class="sticky top-0 z-50 bg-emerald-950/60 backdrop-blur-md border-b border-amber-500/10">
-        <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-kaaba text-emerald-950 text-xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-xl md:text-2xl font-bold font-amiri text-transparent bg-clip-text bg-gradient-to-l from-amber-200 to-amber-400">عيد أضحى سعيد 🌙🐑</h1>
-                    <p class="text-xs text-emerald-400/80 tracking-wide">بوابة التهنئة والأذكار الإيمانية</p>
-                </div>
-            </div>
-            <nav class="flex items-center gap-1 bg-emerald-900/40 p-1 rounded-xl border border-emerald-500/10 text-sm overflow-x-auto max-w-full">
-                <a href="#hero" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 hover:text-amber-300 transition">الرئيسية</a>
-                <a href="#takbeerat" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 hover:text-amber-300 transition">التكبيرات</a>
-                <a href="#duas" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 hover:text-amber-300 transition">الأدعية</a>
-                <a href="#azkar" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 hover:text-amber-300 transition">الأذكار</a>
-                <a href="#counter" class="px-3 py-1.5 rounded-lg hover:bg-amber-500/10 hover:text-amber-300 transition">المسبحة</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- عناصر ديكورية متحركة بالخلفية (فوانيس وهلال) -->
-    <div class="absolute top-32 right-6 md:right-16 text-amber-400/20 text-5xl md:text-7xl animate-float pointer-events-none hidden sm:block">
-        <i class="fa-solid fa-moon"></i>
-    </div>
-    <div class="absolute top-48 left-6 md:left-16 text-amber-400/15 text-4xl md:text-6xl animate-float pointer-events-none hidden sm:block" style="animation-delay: 2s;">
-        <i class="fa-solid fa-lantern-three-stars"></i>
-    </div>
-
-    <main class="container mx-auto px-4 py-8 relative z-10 space-y-24">
-
-        <!-- 2. Hero Section -->
-        <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-6">
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-right animate__animated animate__fadeInUp">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm">
-                    <i class="fa-solid fa-star-of-david text-xs animate-spin-slow"></i> تهنئة مفعمة بالإيمان والبهجة
-                </span>
-                <h2 class="text-4xl md:text-7xl font-bold font-amiri leading-tight text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 drop-shadow-sm">
-                    أهلاً بكم في نفحات العيد المبارك
-                </h2>
-                <p class="text-emerald-100/90 text-lg md:text-xl leading-relaxed max-w-2xl font-light">
-                    يطيب لنا أن نرفع إليكم أسمى آيات التهاني والتبريكات بمناسبة حلول عيد الأضحى المبارك، أعاده الله علينا وعليكم بالأمن والأمان، وتقبل الله طاعاتكم وصالح أعمالكم في هذه الأيام المباركة.
-                </p>
-                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
-                    <a href="#azkar" class="px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-bold transition-all duration-300 gold-glow hover:shadow-amber-500/50 flex items-center gap-2">
-                        <i class="fa-solid fa-book-quran"></i> ابدأ الأذكار
-                    </a>
-                    <a href="#takbeerat" class="px-8 py-4 rounded-xl bg-emerald-900/40 hover:bg-emerald-800/60 text-amber-400 border border-amber-500/30 font-semibold transition flex items-center gap-2">
-                        <i class="fa-solid fa-volume-high"></i> استمع للتكبيرات
-                    </a>
-                </div>
-            </div>
-            
-            <div class="lg:col-span-5 flex justify-center animate__animated animate__zoomIn">
-                <!-- إطار الصورة الاحترافي النيون والدائري المتحرك -->
-                <div class="relative w-72 h-72 md:w-85 md:h-85 rounded-full p-2 bg-gradient-to-tr from-amber-500 via-emerald-600 to-amber-300 gold-glow">
-                    <div class="absolute inset-0 border-2 border-dashed border-amber-400/40 rounded-full animate-spin-slow"></div>
-                    <div class="w-full h-full rounded-full overflow-hidden border-4 border-emerald-950 bg-emerald-900 flex items-center justify-center relative group">
-                        <!-- Placeholder مجهز لتبديل صورة المهندس عمار المرشدي بسهولة -->
-                        <img src="Files/ammar-profile.jpg" 
-                             alt="المهندس عمار المرشدي" 
-                             class="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700 transform hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-transparent to-transparent opacity-60"></div>
-                        <div class="absolute bottom-6 text-center w-full">
-                            <p class="font-amiri text-amber-400 text-xl font-bold">المهندس عمار المرشدي</p>
-                            <p class="text-xs text-emerald-300 opacity-80">Software Development Manager</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. قسم تكبيرات العيد -->
-        <section id="takbeerat" class="glass-panel rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
-            <div class="max-w-3xl mx-auto space-y-6">
-                <div class="text-amber-400 text-3xl"><i class="fa-solid fa-mosque"></i></div>
-                <h3 class="text-3xl md:text-5xl font-bold font-amiri text-amber-300">تكبيرات العيد المبارك</h3>
-                
-                <!-- محتوى النص المكتوب الفاخر -->
-                <div class="p-6 md:p-8 bg-emerald-950/50 rounded-2xl border border-emerald-500/10 text-xl md:text-3xl font-amiri leading-loose text-amber-100/90 tracking-wide select-all">
-                    "الله أكبر، الله أكبر، الله أكبر، لا إله إلا الله، الله أكبر، الله أكبر، ولله الحمد، الله أكبر كبيراً، والحمد لله كثيراً، وسبحان الله بكرة وأصيلاً..."
-                </div>
-
-                <!-- أزرار التحكم بالصوت -->
-                <div class="pt-4">
-                    <button id="audio-btn" onclick="toggleTakbeerat()" class="mx-auto w-20 h-20 rounded-full bg-amber-500 hover:bg-amber-400 text-emerald-950 text-2xl flex items-center justify-center transition-all duration-300 gold-glow transform hover:scale-105 cursor-pointer">
-                        <i id="audio-icon" class="fa-solid fa-play mr-1"></i>
-                    </button>
-                    <p id="audio-status" class="text-xs text-emerald-400 mt-3 font-sans">اضغط لتشغيل التكبيرات العطرة</p>
-                    
-                    <!-- رابط التكبيرات (Placeholder قابل للتغيير بملف mp3 مباشر) -->
-                    <audio id="takbeerat-audio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. قسم الأدعية -->
-        <section id="duas" class="space-y-8">
-            <div class="text-center space-y-2">
-                <h3 class="text-3xl md:text-4xl font-bold font-amiri text-amber-300">أدعية مستحبة في العيد</h3>
-                <p class="text-emerald-300/80 max-w-md mx-auto text-sm">شارك البركة والأجر مع عائلتك وأصدقائك بضغطة زر واحدة</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- بطاقة دعاء 1 -->
-                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between gap-6 gold-glow-hover transition-all duration-300 group">
-                    <p class="text-xl font-amiri text-emerald-50 leading-relaxed group-hover:text-amber-100 transition" id="dua-1">"اللهم تقبل منا ومنكم صالح الأعمال، واجعلنا في هذا العيد من المقبولين الفائزين برضاك وعفوك."</p>
-                    <div class="flex items-center justify-end gap-3 border-t border-emerald-500/10 pt-4">
-                        <button onclick="copyText('dua-1')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-amber-400 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> نسخ</button>
-                        <button onclick="shareDua('dua-1')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-emerald-300 hover:bg-emerald-800 transition flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-                    </div>
-                </div>
-                <!-- بطاقة دعاء 2 -->
-                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between gap-6 gold-glow-hover transition-all duration-300 group">
-                    <p class="text-xl font-amiri text-emerald-50 leading-relaxed group-hover:text-amber-100 transition" id="dua-2">"اللهم اجعل هذا العيد فرحة لكل مسلم، واشفِ فيه مرضانا، وارحم موتانا، وفرّج فيه همومنا يا رب العالمين."</p>
-                    <div class="flex items-center justify-end gap-3 border-t border-emerald-500/10 pt-4">
-                        <button onclick="copyText('dua-2')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-amber-400 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> نسخ</button>
-                        <button onclick="shareDua('dua-2')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-emerald-300 hover:bg-emerald-800 transition flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-                    </div>
-                </div>
-                <!-- بطاقة دعاء 3 -->
-                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between gap-6 gold-glow-hover transition-all duration-300 group">
-                    <p class="text-xl font-amiri text-emerald-50 leading-relaxed group-hover:text-amber-100 transition" id="dua-3">"اللهم ارزقنا الخير والبركة والسعادة في الدنيا والآخرة، وأعِذنا من زوال نعمتك وتحوّل عافيتك."</p>
-                    <div class="flex items-center justify-end gap-3 border-t border-emerald-500/10 pt-4">
-                        <button onclick="copyText('dua-3')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-amber-400 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> نسخ</button>
-                        <button onclick="shareDua('dua-3')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-emerald-300 hover:bg-emerald-800 transition flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-                    </div>
-                </div>
-                <!-- بطاقة دعاء 4 -->
-                <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between gap-6 gold-glow-hover transition-all duration-300 group">
-                    <p class="text-xl font-amiri text-emerald-50 leading-relaxed group-hover:text-amber-100 transition" id="dua-4">"اللهم اجعل أيامنا كلها طاعة ورضا وسكينة، وعمر بيوتنا بالذكر والقرآن، واجمعنا بأحبتنا في الفردوس الأعلى."</p>
-                    <div class="flex items-center justify-end gap-3 border-t border-emerald-500/10 pt-4">
-                        <button onclick="copyText('dua-4')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-amber-400 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> نسخ</button>
-                        <button onclick="shareDua('dua-4')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-900/40 text-emerald-300 hover:bg-emerald-800 transition flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. قسم أذكار العيد (Accordion) -->
-        <section id="azkar" class="space-y-8">
-            <div class="text-center space-y-2">
-                <h3 class="text-3xl md:text-4xl font-bold font-amiri text-amber-300">أذكار ونفحات العيد</h3>
-                <p class="text-emerald-300/80 max-w-md mx-auto text-sm">حصن حصين للمسلم في أيام التشريق والعيد المبارك</p>
-            </div>
-
-            <div class="max-w-4xl mx-auto space-y-4">
-                <!-- الأكورديون 1 -->
-                <div class="glass-panel rounded-xl overflow-hidden transition-all duration-300">
-                    <button onclick="toggleAccordion('acc-1')" class="w-full px-6 py-4 flex items-center justify-between text-right text-lg font-semibold text-amber-400 hover:bg-emerald-900/20 transition cursor-pointer">
-                        <span><i class="fa-solid fa-star-and-crescent ml-2 text-sm"></i> أذكار ما بعد الصلاة المفروضة</span>
-                        <i id="icon-acc-1" class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
-                    </button>
-                    <div id="acc-1" class="hidden px-6 pb-6 pt-2 text-emerald-100/90 leading-loose space-y-3 font-amiri text-lg border-t border-emerald-500/5 bg-emerald-950/20">
-                        <p>• أستغفر الله (ثلاثاً)، اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.</p>
-                        <p>• لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.</p>
-                        <p>• قراءة آية الكرسي، وسورة الإخلاص، والمعوذتين بعد كل صلاة.</p>
-                    </div>
-                </div>
-
-                <!-- الأكورديون 2 -->
-                <div class="glass-panel rounded-xl overflow-hidden transition-all duration-300">
-                    <button onclick="toggleAccordion('acc-2')" class="w-full px-6 py-4 flex items-center justify-between text-right text-lg font-semibold text-amber-400 hover:bg-emerald-900/20 transition cursor-pointer">
-                        <span><i class="fa-solid fa-sun ml-2 text-sm"></i> أذكار الصباح والمساء (مقتطفات العيد)</span>
-                        <i id="icon-acc-2" class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
-                    </button>
-                    <div id="acc-2" class="hidden px-6 pb-6 pt-2 text-emerald-100/90 leading-loose space-y-3 font-amiri text-lg border-t border-emerald-500/5 bg-emerald-950/20">
-                        <p>• رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً (ثلاثاً).</p>
-                        <p>• أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</p>
-                        <p>• اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.</p>
-                    </div>
-                </div>
-
-                <!-- الأكورديون 3 -->
-                <div class="glass-panel rounded-xl overflow-hidden transition-all duration-300">
-                    <button onclick="toggleAccordion('acc-3')" class="w-full px-6 py-4 flex items-center justify-between text-right text-lg font-semibold text-amber-400 hover:bg-emerald-900/20 transition cursor-pointer">
-                        <span><i class="fa-solid fa-heart-pulse ml-2 text-sm"></i> فضل التسبيح والتحميد والتكبير</span>
-                        <i id="icon-acc-3" class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
-                    </button>
-                    <div id="acc-3" class="hidden px-6 pb-6 pt-2 text-emerald-100/90 leading-loose space-y-3 font-amiri text-lg border-t border-emerald-500/5 bg-emerald-950/20">
-                        <p>• قال صلى الله عليه وسلم: "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم".</p>
-                        <p>• التكبير المطلق والمقيد طوال أيام التشريق هو أفضل القربات القولية في العيد.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. قسم عداد التسبيح الإلكتروني -->
-        <section id="counter" class="max-w-xl mx-auto glass-panel rounded-3xl p-8 text-center space-y-6 relative overflow-hidden">
-            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
-            <h3 class="text-2xl md:text-3xl font-bold font-amiri text-amber-300">المسبحة الإلكترونية الرقمية</h3>
-            <p class="text-xs text-emerald-300/80">تساعدك على مواصلة الذكر والاستغفار في أيام العيد العظيمة</p>
-
-            <!-- الشاشة الرقمية -->
-            <div class="w-48 h-48 rounded-full border-4 border-amber-500/30 mx-auto flex flex-col items-center justify-center bg-emerald-950/80 shadow-inner group relative">
-                <span id="tasbeeh-display" class="text-5xl font-mono font-bold text-amber-400 tracking-tight transition-all duration-100">0</span>
-                <span class="text-xs text-emerald-400/60 mt-1 font-sans">عدد التسبيحات</span>
-            </div>
-
-            <!-- أزرار المسبحة -->
-            <div class="flex justify-center items-center gap-4">
-                <button onclick="incrementCounter()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-emerald-950 font-bold text-lg transition-all duration-200 gold-glow cursor-pointer active:scale-95">
-                    <i class="fa-solid fa-fingerprint ml-1"></i> سَبِّحْ
-                </button>
-                <button onclick="resetCounter()" class="w-12 h-12 rounded-xl bg-emerald-900/50 text-red-400 hover:bg-red-500/20 border border-red-500/20 transition flex items-center justify-center cursor-pointer" title="إعادة تعيين العداد">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </button>
-            </div>
-        </section>
-
-        <!-- 7. قسم بطاقات تهنئة متحركة -->
-        <section id="cards" class="space-y-8">
-            <div class="text-center space-y-2">
-                <h3 class="text-3xl md:text-4xl font-bold font-amiri text-amber-300">بطاقات تهنئة العيد</h3>
-                <p class="text-emerald-300/80 max-w-md mx-auto text-sm">شارك الكروت والبطاقات الفاخرة مباشرة مع من تحب عبر شبكات التواصل</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- بطاقة 1 -->
-                <div class="glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
-                    <div class="h-48 bg-gradient-to-br from-emerald-900 to-emerald-800 flex items-center justify-center p-6 relative">
-                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-emerald-950/80"></div>
-                        <div class="text-center relative z-10 font-amiri text-amber-300 text-2xl font-bold">كل عام وأنتم بخير وسلامة</div>
-                    </div>
-                    <div class="p-4 bg-emerald-950/40 flex items-center justify-between border-t border-emerald-500/10">
-                        <span class="text-xs text-emerald-300">كرت التضحية والبركة</span>
-                        <div class="flex gap-2">
-                            <button onclick="downloadCard('التهنئة الأولى')" class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-400 flex items-center justify-center text-xs hover:bg-amber-500 hover:text-emerald-950 transition"><i class="fa-solid fa-download"></i></button>
-                            <button onclick="shareSocial('WhatsApp', 'كل عام وأنتم بخير وسلامة - من تهاني العيد')" class="w-8 h-8 rounded-lg bg-emerald-900 text-emerald-300 flex items-center justify-center text-xs hover:bg-emerald-800 transition"><i class="fa-brands fa-whatsapp"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- بطاقة 2 -->
-                <div class="glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
-                    <div class="h-48 bg-gradient-to-br from-amber-600/30 to-emerald-900 flex items-center justify-center p-6 relative">
-                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-emerald-950/80"></div>
-                        <div class="text-center relative z-10 font-amiri text-amber-200 text-2xl font-bold">أضحى مبارك تقبل الله طاعاتكم</div>
-                    </div>
-                    <div class="p-4 bg-emerald-950/40 flex items-center justify-between border-t border-emerald-500/10">
-                        <span class="text-xs text-emerald-300">كرت القبول والمغفرة</span>
-                        <div class="flex gap-2">
-                            <button onclick="downloadCard('التهنئة الثانية')" class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-400 flex items-center justify-center text-xs hover:bg-amber-500 hover:text-emerald-950 transition"><i class="fa-solid fa-download"></i></button>
-                            <button onclick="shareSocial('Facebook', 'أضحى مبارك تقبل الله طاعاتكم')" class="w-8 h-8 rounded-lg bg-emerald-900 text-emerald-300 flex items-center justify-center text-xs hover:bg-emerald-800 transition"><i class="fa-brands fa-facebook-f"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- بطاقة 3 -->
-                <div class="glass-panel rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
-                    <div class="h-48 bg-gradient-to-tr from-emerald-950 via-emerald-800 to-emerald-900 flex items-center justify-center p-6 relative">
-                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-emerald-950/80"></div>
-                        <div class="text-center relative z-10 font-amiri text-amber-300 text-2xl font-bold">عساكم من عواده بالفرح والمسرات</div>
-                    </div>
-                    <div class="p-4 bg-emerald-950/40 flex items-center justify-between border-t border-emerald-500/10">
-                        <span class="text-xs text-emerald-300">كرت اليمن والبركات</span>
-                        <div class="flex gap-2">
-                            <button onclick="downloadCard('التهنئة الثالثة')" class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-400 flex items-center justify-center text-xs hover:bg-amber-500 hover:text-emerald-950 transition"><i class="fa-solid fa-download"></i></button>
-                            <button onclick="shareSocial('Telegram', 'عساكم من عواده بالفرح والمسرات')" class="w-8 h-8 rounded-lg bg-emerald-900 text-emerald-300 flex items-center justify-center text-xs hover:bg-emerald-800 transition"><i class="fa-brands fa-telegram"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. السيرة التعريفية المصغرة (المهندس عمار المرشدي) -->
-        <section id="about" class="max-w-2xl mx-auto glass-panel rounded-3xl p-8 md:p-12 text-center space-y-6">
-            <h3 class="text-xl text-amber-400 tracking-widest font-sans uppercase">بطاقة تعريفية</h3>
-            <div class="w-20 h-20 rounded-full border-2 border-amber-500 bg-emerald-900 mx-auto flex items-center justify-center font-bold text-2xl font-amiri text-amber-400 shadow-lg">
-                ع م
-            </div>
-            <div class="space-y-2">
-                <h4 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-400">المهندس عمار المرشدي</h4>
-                <p class="text-sm text-emerald-400/90 font-sans">Software Development Manager | 2Tex Systems</p>
-            </div>
-            <p class="text-emerald-100/80 leading-relaxed font-light text-sm max-w-md mx-auto">
-                متخصص في بناء وتطوير الأنظمة البرمجية المتقدمة وحلول الـ ERP المتكاملة، نسعى دوماً لتقديم أحدث التقنيات الرقمية بأعلى معايير الجودة العالمية. نهنئكم بحلول العيد السعيد!
-            </p>
-            <div class="flex justify-center gap-4 pt-2 text-lg">
-                <a href="#" class="w-10 h-10 rounded-xl bg-emerald-900/60 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center justify-center text-amber-400 shadow"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="w-10 h-10 rounded-xl bg-emerald-900/60 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center justify-center text-amber-400 shadow"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="#" class="w-10 h-10 rounded-xl bg-emerald-900/60 hover:bg-amber-500 hover:text-emerald-950 transition flex items-center justify-center text-amber-400 shadow"><i class="fa-solid fa-envelope"></i></a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 9. Footer القسم السفلي -->
-    <footer class="bg-emerald-950/80 border-t border-amber-500/10 mt-24 py-8 text-center space-y-3 relative z-10">
-        <p class="text-xl font-amiri text-amber-300 font-bold tracking-wide">كل عام وأنتم بخير ❤️</p>
-        <p class="text-sm text-emerald-400/70">من تحيات المهندس عمار المرشدي</p>
-        <p class="text-[10px] text-emerald-600 font-sans pt-4">© 2026 2Tex Systems. جميع الحقوق محفوظة.</p>
-    </footer>
-
-    <!-- نظام الـ JavaScript التشغيلي الذكي -->
-    <script>
-        // تفعيل النجوم المتلألئة ديناميكياً عند تحميل المستند
-        document.addEventListener("DOMContentLoaded", () => {
-            const overlay = document.getElementById("stars-overlay");
-            const count = window.innerWidth < 768 ? 35 : 85;
-            for (let i = 0; i < count; i++) {
-                const star = document.createElement("div");
-                star.className = "star";
-                star.style.top = `${Math.random() * 100}%`;
-                star.style.left = `${Math.random() * 100}%`;
-                const size = Math.random() * 3;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.setProperty('--duration', `${2 + Math.random() * 4}s`);
-                overlay.appendChild(star);
-            }
-
-            // استعادة قيمة العداد الرقمي من الـ LocalStorage
-            const savedCount = localStorage.getItem("tasbeeh_count") || 0;
-            document.getElementById("tasbeeh-display").innerText = savedCount;
+        const M = motion || new Proxy({}, {
+            get: () => ({ children, className, style, ...props }) => React.createElement("div", { className, style, ...props }, children)
         });
 
-        // تشغيل وإيقاف تكبيرات العيد
-        function toggleTakbeerat() {
-            const audio = document.getElementById("takbeerat-audio");
-            const icon = document.getElementById("audio-icon");
-            const status = document.getElementById("audio-status");
-            
-            if (audio.paused) {
-                audio.play().then(() => {
-                    icon.className = "fa-solid fa-pause";
-                    status.innerText = "جاري تشغيل الصوت المبارك الآن...";
-                    status.classList.add("text-amber-400");
-                }).catch(err => {
-                    alert("نظراً لسياسات المتصفح، يرجى التفاعل أولاً ليتمكن النظام من تشغيل المقطع الصوتي بنجاح.");
+        const takbeeratSource = "https://makkahlive.net/audio/eid-takbeer.mp3";
+
+        function useParticles(count) {
+            return useMemo(() => Array.from({ length: count }, (_, index) => ({
+                id: index,
+                x: Math.random() * 100,
+                y: Math.random() * 100,
+                size: 2 + Math.random() * 4,
+                delay: Math.random() * 6,
+                duration: 5 + Math.random() * 7,
+                drift: -22 + Math.random() * 44
+            })), [count]);
+        }
+
+        function EidScene({ pointer }) {
+            const isMobile = window.innerWidth < 768;
+            const stars = useParticles(isMobile ? 42 : 90);
+            const particles = useParticles(isMobile ? 28 : 64);
+            const parallaxX = (pointer.x - 0.5) * 22;
+            const parallaxY = (pointer.y - 0.5) * 18;
+
+            return (
+                <div className="absolute inset-0 overflow-hidden quiet-performance" aria-hidden="true">
+                    <div className="absolute inset-0 eid-bg"></div>
+                    <div className="arabesque absolute inset-0 opacity-45"></div>
+                    <M.div
+                        className="absolute -top-20 -right-16 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl md:h-[34rem] md:w-[34rem]"
+                        animate={{ x: parallaxX, y: parallaxY }}
+                        transition={{ type: "spring", stiffness: 42, damping: 22 }}
+                    />
+                    <M.div
+                        className="absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl md:h-[36rem] md:w-[36rem]"
+                        animate={{ x: -parallaxX * 0.7, y: -parallaxY * 0.6 }}
+                        transition={{ type: "spring", stiffness: 38, damping: 24 }}
+                    />
+                    <M.div
+                        className="absolute left-[10%] top-[12%] crescent opacity-90"
+                        animate={{ y: [0, -18, 0], rotate: [-8, -2, -8] }}
+                        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    {stars.map((star) => (
+                        <M.span
+                            key={`star-${star.id}`}
+                            className="absolute rounded-full bg-white"
+                            style={{
+                                top: `${star.y}%`,
+                                left: `${star.x}%`,
+                                width: `${star.size}px`,
+                                height: `${star.size}px`,
+                                boxShadow: "0 0 14px rgba(255,255,255,0.8)"
+                            }}
+                            animate={{ opacity: [0.18, 1, 0.22], scale: [0.8, 1.28, 0.8] }}
+                            transition={{ delay: star.delay, duration: star.duration, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                    ))}
+                    {particles.map((particle) => (
+                        <M.span
+                            key={`particle-${particle.id}`}
+                            className="absolute rounded-full bg-amber-300"
+                            style={{
+                                top: `${particle.y}%`,
+                                left: `${particle.x}%`,
+                                width: `${particle.size}px`,
+                                height: `${particle.size}px`,
+                                boxShadow: "0 0 18px rgba(251,191,36,0.82)"
+                            }}
+                            animate={{ y: [0, -90], x: [0, particle.drift], opacity: [0, 0.85, 0] }}
+                            transition={{ delay: particle.delay, duration: particle.duration, repeat: Infinity, ease: "easeOut" }}
+                        />
+                    ))}
+                </div>
+            );
+        }
+
+        function Intro({ onDone }) {
+            useEffect(() => {
+                const timer = window.setTimeout(onDone, 3600);
+                return () => window.clearTimeout(timer);
+            }, [onDone]);
+
+            return (
+                <M.div
+                    className="intro-mask fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 text-center"
+                    initial={{ opacity: 1 }}
+                    exit={{ opacity: 0, scale: 1.02 }}
+                    transition={{ duration: 0.9, ease: "easeInOut" }}
+                >
+                    <M.div
+                        className="crescent mb-12"
+                        initial={{ opacity: 0, scale: 0.2, rotate: -38, y: 40 }}
+                        animate={{ opacity: 1, scale: 1, rotate: -8, y: 0 }}
+                        transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                    <M.h1
+                        className="gold-text font-amiri text-4xl font-bold leading-tight sm:text-6xl md:text-7xl"
+                        initial={{ opacity: 0, y: 24, filter: "blur(16px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        transition={{ delay: 0.8, duration: 1.25, ease: "easeOut" }}
+                    >
+                        عيد أضحى مبارك 🌙🐑
+                    </M.h1>
+                    <M.p
+                        className="mt-5 text-sm tracking-[0.35em] text-amber-100/70"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 1.7, duration: 1 }}
+                    >
+                        تقبل الله منا ومنكم
+                    </M.p>
+                </M.div>
+            );
+        }
+
+        function App() {
+            const audioRef = useRef(null);
+            const [introVisible, setIntroVisible] = useState(true);
+            const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
+
+            useEffect(() => {
+                const audio = audioRef.current;
+                if (!audio) return;
+                audio.volume = 0.32;
+                audio.muted = false;
+
+                const tryPlay = () => {
+                    audio.play().catch(() => {});
+                };
+
+                tryPlay();
+
+                const unlock = () => {
+                    tryPlay();
+                    window.removeEventListener("pointerdown", unlock);
+                    window.removeEventListener("touchstart", unlock);
+                    window.removeEventListener("keydown", unlock);
+                };
+
+                window.addEventListener("pointerdown", unlock, { once: true });
+                window.addEventListener("touchstart", unlock, { once: true, passive: true });
+                window.addEventListener("keydown", unlock, { once: true });
+
+                return () => {
+                    window.removeEventListener("pointerdown", unlock);
+                    window.removeEventListener("touchstart", unlock);
+                    window.removeEventListener("keydown", unlock);
+                };
+            }, []);
+
+            useEffect(() => {
+                let lastTouchEnd = 0;
+                const stopDoubleTapZoom = (event) => {
+                    const now = Date.now();
+                    if (now - lastTouchEnd <= 350) event.preventDefault();
+                    lastTouchEnd = now;
+                };
+                const preventGesture = (event) => event.preventDefault();
+                const preventDrag = (event) => event.preventDefault();
+                document.addEventListener("touchend", stopDoubleTapZoom, { passive: false });
+                document.addEventListener("gesturestart", preventGesture, { passive: false });
+                document.addEventListener("dragstart", preventDrag, { passive: false });
+                return () => {
+                    document.removeEventListener("touchend", stopDoubleTapZoom);
+                    document.removeEventListener("gesturestart", preventGesture);
+                    document.removeEventListener("dragstart", preventDrag);
+                };
+            }, []);
+
+            const handlePointerMove = (event) => {
+                setPointer({
+                    x: event.clientX / Math.max(window.innerWidth, 1),
+                    y: event.clientY / Math.max(window.innerHeight, 1)
                 });
-            } else {
-                audio.pause();
-                icon.className = "fa-solid fa-play mr-1";
-                status.innerText = "تم إيقاف التكبيرات مؤقتاً";
-                status.classList.remove("text-amber-400");
-            }
+            };
+
+            return (
+                <main
+                    className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-5 py-8 sm:px-8"
+                    onPointerMove={handlePointerMove}
+                >
+                    <EidScene pointer={pointer} />
+                    <audio
+                        ref={audioRef}
+                        src={takbeeratSource}
+                        preload="auto"
+                        loop
+                        autoPlay
+                        playsInline
+                        muted={false}
+                    />
+
+                    <AnimatePresence>
+                        {introVisible && <Intro onDone={() => setIntroVisible(false)} />}
+                    </AnimatePresence>
+
+                    <section className="relative z-10 grid w-full max-w-6xl items-center gap-8 md:grid-cols-[1fr_0.86fr] md:gap-12">
+                        <M.div
+                            className="order-2 text-center md:order-1 md:text-right"
+                            initial={{ opacity: 0, y: 36 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 2.15, duration: 1, ease: "easeOut" }}
+                        >
+                            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-emerald-950/35 px-4 py-2 text-xs text-amber-100 shadow-lg backdrop-blur">
+                                <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.9)]"></span>
+                                تهنئة  بعيد الأضحى المبارك
+                            </div>
+
+                            <h1 className="font-amiri text-[clamp(2.65rem,8.2vw,6.4rem)] font-bold leading-[1.05] text-amber-100">
+                                عيد أضحى مبارك
+                                <span className="gold-text mt-2 block">المهندس عمار المرشدي</span>
+                            </h1>
+
+                            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-emerald-50/84 sm:text-lg md:mx-0">
+                                كل عام وأنتم بخير، أعاده الله عليكم بالخير واليمن والبركات، وتقبل الله الطاعات ورفع مقامكم في أيام العيد المباركة.
+                            </p>
+
+                           
+                        </M.div>
+
+                        <M.div
+                            className="order-1 flex justify-center md:order-2"
+                            initial={{ opacity: 0, scale: 0.82, y: 32 }}
+                            animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+                            transition={{
+                                opacity: { delay: 2.15, duration: 0.85 },
+                                scale: { delay: 2.15, duration: 0.85 },
+                                y: { delay: 3, duration: 5.8, repeat: Infinity, ease: "easeInOut" }
+                            }}
+                        >
+                            <div className="gold-frame relative h-[min(70vw,350px)] w-[min(70vw,350px)] rounded-full p-2">
+                                <M.div
+                                    className="absolute inset-[-12px] rounded-full border border-dashed border-amber-200/45"
+                                    animate={{ rotate: 360 }}
+                                    transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                                />
+                                <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-emerald-950 bg-emerald-900 shadow-2xl">
+                                    <img
+                                        src="Files/ammar-profile.jpg"
+                                        alt="صورة Placeholder المهندس عمار المرشدي"
+                                        draggable="false"
+                                        className="h-full w-full object-cover object-top"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/88 via-transparent to-amber-100/8"></div>
+                                    
+                                </div>
+                            </div>
+                        </M.div>
+                    </section>
+                </main>
+            );
         }
 
-        // نسخ نصوص الأدعية بمرونة
-        function copyText(id) {
-            const text = document.getElementById(id).innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                alert("تم نسخ الدعاء المبارك بنجاح إلى الحافظة!");
-            }).catch(() => {
-                alert("عذراً، فشل نظام النسخ التلقائي.");
-            });
-        }
-
-        // مشاركة الدعاء عبر نظام الـ Web Share API للموبايل
-        function shareDua(id) {
-            const text = document.getElementById(id).innerText;
-            if (navigator.share) {
-                navigator.share({
-                    title: 'دعاء عيد الأضحى',
-                    text: text,
-                    url: window.location.href
-                });
-            } else {
-                navigator.clipboard.writeText(text);
-                alert("تم نسخ النص تلقائياً، يمكنك لصقه ومشاركته الآن في أي تطبيق.");
-            }
-        }
-
-        // نظام التحكم بالأكورديون (الأذكار)
-        function toggleAccordion(id) {
-            const el = document.getElementById(id);
-            const icon = document.getElementById(`icon-${id}`);
-            if (el.classList.contains("hidden")) {
-                el.classList.remove("hidden");
-                icon.style.transform = "rotate(180deg)";
-            } else {
-                el.classList.add("hidden");
-                icon.style.transform = "rotate(0deg)";
-            }
-        }
-
-        // محرك عداد المسبحة الإلكترونية
-        function incrementCounter() {
-            const display = document.getElementById("tasbeeh-display");
-            let current = parseInt(display.innerText);
-            current++;
-            display.innerText = current;
-            localStorage.setItem("tasbeeh_count", current);
-            
-            // توليد اهتزاز خفيف للهواتف الذكية الداعمة وتقليص ناعم للتأثير البصري
-            if (navigator.vibrate) navigator.vibrate(25);
-            
-            display.style.transform = "scale(1.15)";
-            setTimeout(() => display.style.transform = "scale(1)", 100);
-        }
-
-        function resetCounter() {
-            if (confirm("هل تريد بالتأكيد تصفير عداد المسبحة؟")) {
-                document.getElementById("tasbeeh-display").innerText = 0;
-                localStorage.setItem("tasbeeh_count", 0);
-            }
-        }
-
-        // معالجة تنزيل ومشاركة كروت التهنئة
-        function downloadCard(cardTitle) {
-            alert(`جاري تهيئة وتحميل كرت (${cardTitle}) بجودة عالية لملفك الشخصي...`);
-        }
-
-        function shareSocial(platform, message) {
-            alert(`جاري توجيهك إلى تطبيق ${platform} لمشاركة كرت التهنئة: "${message}"`);
-        }
+        ReactDOM.createRoot(document.getElementById("root")).render(<App />);
     </script>
 </body>
 </html>
